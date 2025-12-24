@@ -1,0 +1,10 @@
+{
+  "slug": "cotton-kurta",
+  "name": "Comfort Cotton Kurta",
+  "category": "Men",
+  "color": "blue",
+  "fabric": "cotton",
+  "sizes": ["M", "L", "XL"],
+  "occasion": "casual",
+  "price": 1499
+}

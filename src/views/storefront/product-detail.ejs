@@ -1,0 +1,15 @@
+<section>
+  <h2><%= product.name %></h2>
+  <p>Category: <%= product.category %></p>
+  <p>Color: <%= product.color %></p>
+  <p>Fabric: <%= product.fabric %></p>
+  <p>Price: ₹<%= product.price %></p>
+  <form method="post" action="/cart/add">
+    <input type="hidden" name="slug" value="<%= product.slug %>" />
+    <label>
+      Quantity
+      <input type="number" name="quantity" value="1" min="1" />
+    </label>
+    <button type="submit">Add to cart</button>
+  </form>
+</section>

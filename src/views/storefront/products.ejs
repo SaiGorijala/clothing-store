@@ -1,0 +1,71 @@
+<section class="product-layout">
+  <aside class="filters-panel">
+    <h3>Filters</h3>
+    <form method="get" action="/products">
+      <label>
+        Category
+        <select name="category">
+          <option value="">All</option>
+          <option value="Women" <%= category === 'Women' ? 'selected' : '' %>>Women</option>
+          <option value="Men" <%= category === 'Men' ? 'selected' : '' %>>Men</option>
+          <option value="Kids" <%= category === 'Kids' ? 'selected' : '' %>>Kids</option>
+        </select>
+      </label>
+      <label>
+        Min price
+        <input type="number" name="minPrice" value="<%= minPrice || '' %>" />
+      </label>
+      <label>
+        Max price
+        <input type="number" name="maxPrice" value="<%= maxPrice || '' %>" />
+      </label>
+
+      <% if (filters && filters.length > 0) { %>
+        <% filters.forEach((f) => { %>
+          <fieldset>
+            <legend><%= f.label %></legend>
+            <% f.values.forEach((v) => { %>
+              <label>
+                <input
+                  type="checkbox"
+                  name="fv"
+                  value="<%= v.id %>"
+                  <%= selectedFilterValueIds.includes(v.id) ? 'checked' : '' %>
+                />
+                <%= v.label %>
+              </label>
+            <% }); %>
+          </fieldset>
+        <% }); %>
+      <% } %>
+
+      <button type="submit">Apply filters</button>
+    </form>
+  </aside>
+
+  <div class="products-area">
+    <h2>Products</h2>
+    <% if (!products || products.length === 0) { %>
+      <p>No products found for the selected filters.</p>
+    <% } else { %>
+      <ul class="card-grid">
+        <% products.forEach((p) => { %>
+          <li class="product-card">
+            <div>
+              <div class="product-card-title"><a href="/products/<%= p.slug %>"><%= p.name %></a></div>
+              <div class="product-card-price">₹<%= p.price %></div>
+            </div>
+            <div class="product-card-actions">
+              <a href="/products/<%= p.slug %>">View details</a>
+              <form method="post" action="/cart/add">
+                <input type="hidden" name="slug" value="<%= p.slug %>" />
+                <input type="hidden" name="quantity" value="1" />
+                <button type="submit">Add to cart</button>
+              </form>
+            </div>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </div>
+</section>

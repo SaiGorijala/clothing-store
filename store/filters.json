@@ -1,0 +1,6 @@
+{
+  "colors": ["red", "blue", "green"],
+  "fabrics": ["silk", "cotton"],
+  "sizes": ["S", "M", "L", "XL"],
+  "occasions": ["casual", "office", "festival"]
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "silk-saree",
+  "name": "Classic Silk Saree",
+  "category": "Women",
+  "color": "red",
+  "fabric": "silk",
+  "sizes": ["S", "M", "L"],
+  "occasion": "festival",
+  "price": 2999
+}

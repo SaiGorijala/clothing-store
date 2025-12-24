@@ -1,0 +1,30 @@
+{
+  "activeId": "classic",
+  "themes": [
+    {
+      "id": "classic",
+      "name": "Classic",
+      "token": "theme-classic"
+    },
+    {
+      "id": "modern",
+      "name": "Modern",
+      "token": "theme-modern"
+    },
+    {
+      "id": "festive",
+      "name": "Festive",
+      "token": "theme-festive"
+    },
+    {
+      "id": "minimal",
+      "name": "Minimal",
+      "token": "theme-minimal"
+    },
+    {
+      "id": "bold",
+      "name": "Bold",
+      "token": "theme-bold"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<section>
+  <h2>Products</h2>
+  <p><a href="/admin/products/new">Add new product</a></p>
+  <ul>
+    <% products.forEach((p) => { %>
+      <li>
+        <%= p.name %> (slug: <%= p.slug %>, category: <%= p.category %>)
+        <form method="get" action="/admin/products/<%= p.id %>/edit" style="display:inline">
+          <button type="submit">Edit</button>
+        </form>
+        <form method="post" action="/admin/products/<%= p.id %>/delete" style="display:inline" onsubmit="return confirm('Delete this product?');">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    <% }); %>
+  </ul>
+</section>

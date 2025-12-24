@@ -1,0 +1,24 @@
+<section>
+  <h2>Your wishlist</h2>
+  <% if (!items || items.length === 0) { %>
+    <p>You have not liked any products yet.</p>
+  <% } else { %>
+    <ul class="card-grid">
+      <% items.forEach((item) => { %>
+        <li class="product-card">
+          <div>
+            <div class="product-card-title"><a href="/products/<%= item.slug %>"><%= item.name %></a></div>
+            <div class="product-card-price">₹<%= item.price %></div>
+          </div>
+          <div class="product-card-actions">
+            <a href="/products/<%= item.slug %>">View details</a>
+            <form method="post" action="/wishlist/toggle" style="display:inline">
+              <input type="hidden" name="slug" value="<%= item.slug %>" />
+              <button type="submit">Remove</button>
+            </form>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+</section>

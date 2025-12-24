@@ -1,0 +1,16 @@
+<section>
+  <h2>Categories</h2>
+  <ul>
+    <% categories.forEach((c) => { %>
+      <li>
+        <form method="post" action="/admin/categories/<%= c.id %>/toggle">
+          <strong><%= c.id %></strong>
+          <label>
+            <input type="checkbox" name="enabled" <%= c.enabled ? 'checked' : '' %> /> Enabled
+          </label>
+          <button type="submit">Save</button>
+        </form>
+      </li>
+    <% }); %>
+  </ul>
+</section>

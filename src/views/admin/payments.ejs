@@ -1,0 +1,38 @@
+<section>
+  <h2>Payment methods</h2>
+  <p>Configure the Payment IDs (UPI) and phone numbers shown to users during checkout.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Enabled</th>
+        <th>Payment ID (UPI)</th>
+        <th>Phone</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% methods.forEach((m) => { %>
+        <tr>
+          <td><%= m.label %> (<code><%= m.id %></code>)</td>
+          <td>
+            <form method="post" action="/admin/payments/<%= m.id %>">
+              <label>
+                <input type="checkbox" name="enabled" <%= m.enabled ? 'checked' : '' %> />
+              </label>
+          </td>
+          <td>
+              <input type="text" name="upiId" value="<%= m.upiId %>" required />
+          </td>
+          <td>
+              <input type="text" name="phone" value="<%= m.phone %>" required />
+          </td>
+          <td>
+              <button type="submit">Save</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</section>

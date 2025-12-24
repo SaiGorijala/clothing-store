@@ -1,0 +1,56 @@
+<section>
+  <h2>Filters</h2>
+
+  <h3>Create new filter</h3>
+  <form method="post" action="/admin/filters/new">
+    <label>
+      Internal name
+      <input type="text" name="name" required />
+    </label>
+    <label>
+      Label
+      <input type="text" name="label" required />
+    </label>
+    <button type="submit">Add filter</button>
+  </form>
+
+  <h3>Existing filters</h3>
+  <% if (!filters || filters.length === 0) { %>
+    <p>No filters defined yet.</p>
+  <% } else { %>
+    <% filters.forEach((f) => { %>
+      <div style="border: 1px solid #ccc; padding: 0.5rem; margin-bottom: 0.5rem;">
+        <form method="post" action="/admin/filters/<%= f.id %>/toggle">
+          <strong><%= f.label %> (<%= f.name %>)</strong>
+          <label>
+            <input type="checkbox" name="enabled" <%= f.enabled ? 'checked' : '' %> /> Enabled
+          </label>
+          <button type="submit">Save</button>
+        </form>
+
+        <form method="post" action="/admin/filters/<%= f.id %>/delete" onsubmit="return confirm('Delete this filter and all its values?');">
+          <button type="submit">Delete filter</button>
+        </form>
+
+        <h4>Values</h4>
+        <ul>
+          <% f.values.forEach((v) => { %>
+            <li><%= v.label %> (<%= v.value %>)</li>
+          <% }); %>
+        </ul>
+
+        <form method="post" action="/admin/filters/<%= f.id %>/values/new">
+          <label>
+            New value (internal)
+            <input type="text" name="value" required />
+          </label>
+          <label>
+            New value label
+            <input type="text" name="label" required />
+          </label>
+          <button type="submit">Add value</button>
+        </form>
+      </div>
+    <% }); %>
+  <% } %>
+</section>

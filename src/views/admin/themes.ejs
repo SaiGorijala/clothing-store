@@ -1,0 +1,16 @@
+<section>
+  <h2>Themes</h2>
+  <p>Active theme: <%= activeTheme && activeTheme.name %></p>
+  <ul>
+    <% themes.forEach((t) => { %>
+      <li>
+        <form method="post" action="/admin/themes/switch" style="display:inline">
+          <input type="hidden" name="themeId" value="<%= t.id %>" />
+          <button type="submit" <%= activeTheme && activeTheme.id === t.id ? 'disabled' : '' %>>
+            <%= t.name %>
+          </button>
+        </form>
+      </li>
+    <% }); %>
+  </ul>
+</section>

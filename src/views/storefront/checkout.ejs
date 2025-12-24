@@ -1,0 +1,44 @@
+<section>
+  <h2>Checkout</h2>
+  <% if (!cart.items || cart.items.length === 0) { %>
+    <p>Your cart is empty.</p>
+  <% } else { %>
+    <h3>Order summary</h3>
+    <ul>
+      <% cart.items.forEach((item) => { %>
+        <li>
+          <%= item.product.name %> × <%= item.quantity %> - ₹<%= item.lineTotal %>
+        </li>
+      <% }); %>
+    </ul>
+    <p><strong>Total: ₹<%= cart.total %></strong></p>
+  <% } %>
+
+  <% if (error) { %>
+    <p class="text-danger"><%= error %></p>
+  <% } %>
+
+  <form method="post" action="/checkout">
+    <label>
+      Name
+      <input type="text" name="name" required />
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" required />
+    </label>
+    <label>
+      Phone number
+      <input type="tel" name="phone" required />
+    </label>
+    <label>
+      Payment method
+      <select name="paymentMethod">
+        <% methods.forEach((m) => { %>
+          <option value="<%= m.id %>"><%= m.label %></option>
+        <% }); %>
+      </select>
+    </label>
+    <button type="submit" <%= !cart.items || cart.items.length === 0 ? 'disabled' : '' %>>Confirm order</button>
+  </form>
+</section>

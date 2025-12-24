@@ -1,0 +1,7 @@
+{
+  "categories": [
+    { "id": "Women", "enabled": true },
+    { "id": "Men", "enabled": true },
+    { "id": "Kids", "enabled": false }
+  ]
+}

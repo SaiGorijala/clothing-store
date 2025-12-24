@@ -1,0 +1,21 @@
+<section>
+  <h2>Featured Womens Products</h2>
+  <ul class="card-grid">
+    <% products.forEach((p) => { %>
+      <li class="product-card">
+        <div>
+          <div class="product-card-title"><a href="/products/<%= p.slug %>"><%= p.name %></a></div>
+          <div class="product-card-price">₹<%= p.price %></div>
+        </div>
+        <div class="product-card-actions">
+          <a href="/products/<%= p.slug %>">View details</a>
+          <form method="post" action="/cart/add">
+            <input type="hidden" name="slug" value="<%= p.slug %>" />
+            <input type="hidden" name="quantity" value="1" />
+            <button type="submit">Add to cart</button>
+          </form>
+        </div>
+      </li>
+    <% }); %>
+  </ul>
+</section>

@@ -1,0 +1,66 @@
+<section>
+  <h2><%= title %></h2>
+  <form method="post" action="<%= action %>">
+    <label>
+      Slug
+      <input type="text" name="slug" required value="<%= product ? product.slug : '' %>" />
+    </label>
+    <label>
+      Name
+      <input type="text" name="name" required value="<%= product ? product.name : '' %>" />
+    </label>
+    <label>
+      Price (₹)
+      <input type="number" name="price" required value="<%= product ? product.price : '' %>" />
+    </label>
+    <label>
+      Category
+      <select name="categoryId" required>
+        <% categories.forEach((c) => { %>
+          <option value="<%= c.id %>" <%= product && product.category === c.id ? 'selected' : '' %>>
+            <%= c.id %> <%= c.enabled ? '' : '(disabled)' %>
+          </option>
+        <% }); %>
+      </select>
+    </label>
+    <label>
+      Available
+      <input type="checkbox" name="available" <%= !product || product.available ? 'checked' : '' %> />
+    </label>
+    <label>
+      Image path (optional)
+      <input type="text" name="imagePath" value="<%= product && product.imagePath ? product.imagePath : '' %>" />
+    </label>
+    <label>
+      Description
+      <textarea name="description"><%= product && product.description ? product.description : '' %></textarea>
+    </label>
+
+    <fieldset>
+      <legend>Filters</legend>
+      <% if (!filters || filters.length === 0) { %>
+        <p>No filters defined yet. You can add filters under the Filters section.</p>
+      <% } else { %>
+        <% filters.forEach((f) => { %>
+          <div>
+            <strong><%= f.label %> <%= !f.enabled ? '(disabled)' : '' %></strong>
+            <% f.values.forEach((v) => { %>
+              <label>
+                <input
+                  type="checkbox"
+                  name="filterValues"
+                  value="<%= v.id %>"
+                  <%= selectedFilterValueIds.includes(v.id) ? 'checked' : '' %>
+                />
+                <%= v.label %>
+              </label>
+            <% }); %>
+          </div>
+        <% }); %>
+      <% } %>
+    </fieldset>
+
+    <button type="submit">Save</button>
+    <a href="/admin/products">Cancel</a>
+  </form>
+</section>

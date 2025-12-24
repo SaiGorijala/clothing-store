@@ -1,0 +1,35 @@
+<section class="payment-section">
+  <% if (!completed) { %>
+    <h2>Complete your payment</h2>
+    <p>Order ID: <strong><%= order.orderNumber %></strong></p>
+    <p>Total amount: <strong>₹<%= order.totalAmount %></strong></p>
+
+    <h3>Payment details</h3>
+    <p>
+      Pay using <strong><%= order.paymentMethod %></strong><br />
+      Payment ID: <strong><%= paymentDetails && paymentDetails.upiId %></strong><br />
+      Phone number: <strong><%= paymentDetails && paymentDetails.phone %></strong>
+    </p>
+
+    <form class="payment-form" method="post" action="/payment/<%= order.orderNumber %>" enctype="multipart/form-data">
+      <label>
+        Upload payment screenshot
+        <input type="file" name="screenshot" accept="image/*" required />
+      </label>
+      <button type="submit">Payment complete</button>
+    </form>
+  <% } else { %>
+    <div class="payment-complete">
+      <h2 class="payment-congrats">Congratulations!</h2>
+      <p>Your order has been placed successfully.</p>
+      <p>Our admin will reach out to you soon to confirm the payment.</p>
+      <p style="margin-top: 1.5rem;">
+        Order ID: <strong><%= order.orderNumber %></strong>
+      </p>
+      <p>Total amount: <strong>₹<%= order.totalAmount %></strong></p>
+      <p style="margin-top: 2rem;">
+        <a href="/products?category=Women">Continue shopping</a>
+      </p>
+    </div>
+  <% } %>
+</section>

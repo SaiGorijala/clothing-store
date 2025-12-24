@@ -1,0 +1,34 @@
+<section>
+  <h2>Your cart</h2>
+  <% if (!cart.items || cart.items.length === 0) { %>
+    <p>Your cart is empty.</p>
+  <% } else { %>
+    <form method="post" action="/cart/update">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cart.items.forEach((item) => { %>
+            <tr>
+              <td><a href="/products/<%= item.slug %>"><%= item.product.name %></a></td>
+              <td>₹<%= item.product.price %></td>
+              <td>
+                <input type="number" name="items[<%= item.slug %>]" value="<%= item.quantity %>" min="0" />
+              </td>
+              <td>₹<%= item.lineTotal %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <p><strong>Total: ₹<%= cart.total %></strong></p>
+      <button type="submit">Update cart</button>
+    </form>
+    <p><a href="/checkout">Proceed to checkout</a></p>
+  <% } %>
+</section>
